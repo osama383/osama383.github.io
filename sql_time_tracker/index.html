@@ -1,0 +1,22 @@
+<h1>SQL Time Tracker</h1>
+
+A time tracker allows you to record and review the time you have spent performing an activity. We will start with a minimal app, that lets you record start times and
+corresponding end times for whatever activity you want to track. Once we have that we will build on top of it. 
+
+First thing we need is a place to record the data. We create a table called time_tracker with two columns started_at and finished_at of type timestamp.
+
+create table time_tracker (
+	started_at timestamp,
+	finished_at timestamp
+);
+
+Now that we have a table, we can record a start time when we begin an activity as:
+
+insert into time_tracker (started_at) values (current_timestamp);
+
+When the activity finished, we can record a finish time as:
+
+update time_tracker set finished_at = current_timestamp where finished_at is null;
+
+At any time, we can look at the contents of the table as follows:
+select * from time_tracker;
