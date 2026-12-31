@@ -1,3 +1,4 @@
+<!-- #include file="header.html" -->
 <h1>SQL Time Tracker</h1>
 
 A time tracker allows you to record and review the time you have spent performing an activity. We will start with a minimal app, that lets you record start times and
@@ -18,5 +19,35 @@ When the activity finished, we can record a finish time as:
 
 update time_tracker set finished_at = current_timestamp where finished_at is null;
 
-At any time, we can look at the contents of the table as follows:
+To look at the contents of the table, use a select statement:
 select * from time_tracker;
+
+Already we have a crude but working solution to track time. Several ways in which we can iterate and build on top of this:
+	- track different kinds of activities
+	- enforce better data integrity
+	- create functions to conveniently start and stop tracker for a given activity
+	- develop a tool to generate reports of how much time was spent in each activity for a given interval
+
+create type activity_type as enum('reading', 'writing');
+
+Now we need to add a new column  to the time_tracker table for recording the activity type.
+
+alter table time_tracker
+	add column activity activity_type;
+
+update time_tracker
+	set activity = 'reading';
+
+alter table time_tracker 
+	alter column activity set not null;
+
+insert into time_tracker (started_at, activity) values (current_timestamp, 'reading');
+
+while we are at it, let us also set started_at column to be non-nullable since every row must at least have a start time.
+
+create unique index uq_time_tracker_activity_unfinished on table timer 
+
+alter table time_tracker
+	add constraint uq_time_tracker_activity_unfinished unique(activity) where finished_at is null;
+	
+<!-- #include file="footer.html" -->
